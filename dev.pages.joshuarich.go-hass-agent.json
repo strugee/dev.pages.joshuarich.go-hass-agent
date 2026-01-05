@@ -1,0 +1,47 @@
+{
+  "app-id" : "dev.pages.joshuarich.go-hass-agent",
+  "runtime" : "org.gnome.Platform",
+  "runtime-version" : "49",
+  "sdk" : "org.gnome.Sdk",
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.golang",
+    "org.freedesktop.Sdk.Extension.node24"
+  ],
+  "command" : "go-hass-agent",
+  "finish-args" : [
+      "--share=ipc",
+      "--share=network",
+      "--socket=system-bus"
+  ],
+  "cleanup" : [
+  ],
+  "modules" : [
+      {
+          "name" : "go-hass-agent",
+          "builddir" : true,
+          "buildsystem" : "simple",
+          "build-options": {
+            "env": {
+              "GOBIN": "/app/bin",
+              "GOROOT": "/usr/lib/sdk/golang",
+              "XDG_CACHE_HOME": "/run/build/go-hass-agent/flatpak-node/cache",
+              "npm_config_cache": "/run/build/go-hass-agent/flatpak-node/npm-cache"
+            }
+          },
+  "build-commands": [
+    ". /usr/lib/sdk/node24/enable.sh && npm install --offline && ./node_modules/.bin/esbuild ./web/assets/scripts.js --bundle --sourcemap --outdir=./web/content/ && ./node_modules/.bin/tailwindcss -i ./web/assets/styles.css -o ./web/content/styles.css --minify --map",
+    ". /usr/lib/sdk/golang/enable.sh && CGO_ENABLED=0 go build -mod=vendor -ldflags=\"-w -s -X github.com/joshuar/go-hass-agent/config.AppVersion=$(git describe --tags --always --long --dirty)\" -o /app/bin/go-hass-agent"
+  ],
+          "sources" : [
+              {
+                  "type" : "git",
+                  "url" : "https://github.com/strugee/go-hass-agent.git",
+                  "tag" : "npm-lock",
+		  "disable-shallow-clone": true
+              },
+              "go.mod.yml",
+	      "generated-sources.json"
+          ]
+      }
+  ]
+}
