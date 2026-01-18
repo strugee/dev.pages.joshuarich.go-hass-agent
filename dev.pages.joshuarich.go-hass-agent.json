@@ -30,7 +30,10 @@
           },
   "build-commands": [
     ". /usr/lib/sdk/node24/enable.sh && npm install --offline && ./node_modules/.bin/esbuild ./web/assets/scripts.js --bundle --sourcemap --outdir=./web/content/ && ./node_modules/.bin/tailwindcss -i ./web/assets/styles.css -o ./web/content/styles.css --minify --map",
-    ". /usr/lib/sdk/golang/enable.sh && CGO_ENABLED=0 go build -mod=vendor -ldflags=\"-w -s -X github.com/joshuar/go-hass-agent/config.AppVersion=$(git describe --tags --always --long --dirty)\" -o /app/bin/go-hass-agent"
+    ". /usr/lib/sdk/golang/enable.sh && CGO_ENABLED=0 go build -mod=vendor -ldflags=\"-w -s -X github.com/joshuar/go-hass-agent/config.AppVersion=$(git describe --tags --always --long --dirty)\" -o /app/bin/go-hass-agent",
+    "mkdir -p /app/share/applications /app/share/icons/hicolor/scalable/apps",
+    "sed 's/Icon=go-hass-agent/Icon=dev.pages.joshuarich.go-hass-agent/' assets/start-go-hass-agent.desktop > /app/share/applications/dev.pages.joshuarich.go-hass-agent.desktop",
+    "cp agent/assets/icon.svg /app/share/icons/hicolor/scalable/apps/dev.pages.joshuarich.go-hass-agent.svg"
   ],
           "sources" : [
               {
